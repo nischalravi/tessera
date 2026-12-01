@@ -245,5 +245,7 @@ done
 
 echo "==> starting UI on http://localhost:$UI_PORT  (Ctrl+C to stop everything)"
 echo "    sign in to larkspur through the dev IdP: e.g. Alice (tenant admin) or Pat (policy admin) with a passkey"
+# vite >= 8.4 refuses a second dev server for the same project; each stack here has its own ports (--strictPort),
+# so the lock only stops a second ./run.sh or the Playwright suite from the same checkout (issue #1004).
 cd "$FRONTEND"
-TESSERA_API="http://127.0.0.1:$API_PORT" npx vite --port "$UI_PORT" --strictPort
+TESSERA_API="http://127.0.0.1:$API_PORT" npx vite --port "$UI_PORT" --strictPort --bypass-lock
